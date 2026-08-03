@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chilovvy | Стример</title>
+    <title id="page-title">Chilovvy | Стример</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
-        /* Основные фиолетовые оттенки */
+        /* ОСНОВНЫЕ ПЕРЕМЕННЫЕ (ТЕМНАЯ ТЕМА ПО УМОЛЧАНИЮ) */
         :root {
             --dark-purple: #1b0a2e;
             --medium-purple: #3b1e5e;
@@ -19,6 +19,17 @@
             --mouse-y: 50vh;
         }
 
+        /* НОВАЯ, СТИЛЬНАЯ СВЕТЛАЯ ТЕМА */
+        [data-theme="light"] {
+            --dark-purple: #f8f6fc; /* Мягкий фиолетово-белый фон */
+            --medium-purple: #ffffff; /* Чисто белый фон для карточек и меню */
+            --bright-purple: #7c3aed; /* Яркий фиолетовый для акцентов */
+            --soft-lavender: #4b5563; /* Темно-серый для удобного чтения */
+            --accent-pink: #7c3aed; /* Фиолетовый для выделений */
+            --white: #1f2937; /* Насыщенный темно-серый для заголовков */
+        }
+
+        /* ПЛАВНАЯ СМЕНА ЦВЕТОВ */
         * {
             margin: 0;
             padding: 0;
@@ -35,7 +46,12 @@
             align-items: center;
             min-height: 100vh;
             overflow-x: hidden;
-            transition: background 0.1s ease;
+            transition: background-color 0.3s ease, color 0.3s ease, background-image 0.3s ease;
+        }
+
+        /* Свечение для светлой темы (более мягкое) */
+        [data-theme="light"] body {
+            background-image: radial-gradient(circle 400px at var(--mouse-x) var(--mouse-y), rgba(124, 58, 237, 0.12), transparent 60%);
         }
 
         /* ========================================= */
@@ -110,7 +126,10 @@
             left: 0;
         }
 
-        /* Логотип внутри меню */
+        [data-theme="light"] .sidebar {
+            box-shadow: 4px 0 20px rgba(124, 58, 237, 0.08);
+        }
+
         .sidebar-logo-container {
             width: 70px;
             height: 70px;
@@ -158,15 +177,21 @@
             transform: translateX(5px);
         }
 
+        [data-theme="light"] .sidebar a:hover {
+            background: rgba(124, 58, 237, 0.1);
+            color: var(--white);
+        }
+
         .sidebar .donate-btn {
             background: var(--gold);
             color: #1b0a2e;
             text-align: center;
             font-size: 1.1rem;
-            margin-top: auto;
+            margin-top: 10px;
             border-radius: 15px;
             border: none;
             box-shadow: 0 0 20px rgba(251, 191, 36, 0.3);
+            transition: all 0.2s ease;
         }
 
         .sidebar .donate-btn:hover {
@@ -174,6 +199,78 @@
             transform: scale(1.05);
             box-shadow: 0 0 30px rgba(251, 191, 36, 0.6);
             color: var(--dark-purple);
+        }
+
+        /* ========================================= */
+        /* НАСТРОЙКИ (ЯЗЫК И ТЕМА) В МЕНЮ             */
+        /* ========================================= */
+        .sidebar-settings {
+            margin-top: auto;
+            padding: 15px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        [data-theme="light"] .sidebar-settings {
+            border-top: 1px solid #e5e7eb;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .setting-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 8px;
+            transition: background 0.2s ease;
+        }
+
+        .setting-row:hover {
+            background: rgba(139, 92, 246, 0.15);
+        }
+
+        [data-theme="light"] .setting-row:hover {
+            background: rgba(124, 58, 237, 0.08);
+        }
+
+        .setting-label {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--soft-lavender);
+        }
+
+        .toggle-box {
+            display: flex;
+            background: var(--dark-purple);
+            padding: 4px;
+            border-radius: 20px;
+            gap: 4px;
+            border: 1px solid var(--bright-purple);
+        }
+
+        [data-theme="light"] .toggle-box {
+            background: #f3f4f6;
+        }
+
+        .toggle-box span {
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            color: var(--soft-lavender);
+            opacity: 0.6;
+        }
+
+        .toggle-box span.active {
+            background: var(--bright-purple);
+            color: #ffffff;
+            opacity: 1;
+            box-shadow: 0 0 10px rgba(139, 92, 246, 0.3);
         }
 
         /* ========================================= */
@@ -222,6 +319,10 @@
             letter-spacing: 2px;
         }
 
+        [data-theme="light"] h1 {
+            text-shadow: none;
+        }
+
         h1 span {
             color: var(--bright-purple);
         }
@@ -233,6 +334,11 @@
             padding: 8px 20px;
             border-radius: 30px;
             display: inline-block;
+        }
+
+        [data-theme="light"] .subtitle {
+            background: rgba(124, 58, 237, 0.1);
+            border: 1px solid rgba(124, 58, 237, 0.2);
         }
 
         /* Ссылки на соцсети */
@@ -267,6 +373,18 @@
             box-shadow: 0 8px 20px rgba(139, 92, 246, 0.3);
         }
 
+        [data-theme="light"] .social-btn {
+            background: rgba(124, 58, 237, 0.08);
+            color: var(--white);
+            backdrop-filter: none;
+        }
+
+        [data-theme="light"] .social-btn:hover {
+            background: var(--bright-purple);
+            color: #ffffff;
+            box-shadow: 0 8px 20px rgba(124, 58, 237, 0.2);
+        }
+
         /* Секция расписания */
         .schedule-section {
             margin-top: 50px;
@@ -280,6 +398,13 @@
             scroll-margin-top: 30px;
             position: relative;
             z-index: 1;
+            transition: background-color 0.3s ease, border 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        [data-theme="light"] .schedule-section {
+            background: var(--medium-purple);
+            border-color: rgba(124, 58, 237, 0.2);
+            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.06);
         }
 
         .schedule-section h2 {
@@ -298,6 +423,10 @@
             line-height: 1.4;
         }
 
+        [data-theme="light"] .stream-message {
+            text-shadow: 0 0 20px rgba(124, 58, 237, 0.15);
+        }
+
         /* СЕКЦИЯ ФОРМЫ ОБРАТНОЙ СВЯЗИ */
         .support-section {
             margin-top: 50px;
@@ -311,6 +440,13 @@
             scroll-margin-top: 30px;
             position: relative;
             z-index: 1;
+            transition: background-color 0.3s ease, border 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        [data-theme="light"] .support-section {
+            background: var(--medium-purple);
+            border-color: rgba(124, 58, 237, 0.2);
+            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.06);
         }
 
         .support-section h2 {
@@ -345,9 +481,22 @@
             transition: 0.3s ease;
         }
 
+        [data-theme="light"] .contact-form input,
+        [data-theme="light"] .contact-form textarea {
+            background: #f9fafb;
+            border-color: #d1d5db;
+            color: var(--white);
+        }
+
         .contact-form input::placeholder,
         .contact-form textarea::placeholder {
             color: rgba(255, 255, 255, 0.5);
+            transition: color 0.3s ease;
+        }
+
+        [data-theme="light"] .contact-form input::placeholder,
+        [data-theme="light"] .contact-form textarea::placeholder {
+            color: rgba(31, 41, 55, 0.4);
         }
 
         .contact-form input:focus,
@@ -355,6 +504,13 @@
             border-color: var(--accent-pink);
             background: rgba(59, 30, 94, 0.7);
             box-shadow: 0 0 15px rgba(168, 85, 247, 0.2);
+        }
+
+        [data-theme="light"] .contact-form input:focus,
+        [data-theme="light"] .contact-form textarea:focus {
+            background: #ffffff;
+            border-color: var(--bright-purple);
+            box-shadow: 0 0 15px rgba(124, 58, 237, 0.1);
         }
 
         .contact-form textarea {
@@ -390,6 +546,10 @@
             z-index: 1;
         }
 
+        [data-theme="light"] .footer {
+            color: rgba(31, 41, 55, 0.4);
+        }
+
         @media (max-width: 480px) {
             .menu-btn { top: 15px; left: 15px; width: 40px; height: 40px; }
             .sidebar { width: 240px; }
@@ -410,25 +570,45 @@
     <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
 
     <div class="sidebar" id="sidebar">
-        <!-- Логотип в меню -->
         <div class="sidebar-logo-container">
             <img src="https://ndbx.ru/_next/image?url=https%3A%2F%2Fstatic-cdn.jtvnw.net%2Fjtv_user_pictures%2Fc9a60268-55b8-4a5b-bad7-f51662d644b5-profile_image-300x300.png&w=1920&q=75" alt="Логотип Chilovvy">
         </div>
         
         <h2>Chilovvy<span>.</span></h2>
         
-        <a href="#top" onclick="toggleMenu()">🏠 Главная</a>
-        <a href="#schedule-section" onclick="toggleMenu()">📅 График стримов</a>
-        <a href="#support-section" onclick="toggleMenu()">💬 Поддержка</a>
+        <a href="#top" onclick="toggleMenu()">🏠 <span id="menu_home">Главная</span></a>
+        <a href="#schedule-section" onclick="toggleMenu()">📅 <span id="menu_schedule">График стримов</span></a>
+        <a href="#support-section" onclick="toggleMenu()">💬 <span id="menu_support">Поддержка</span></a>
         
         <hr style="border-color: var(--medium-purple); margin: 15px 0; opacity: 0.5;">
         
         <a href="https://www.youtube.com/@Chilovvy" target="_blank" onclick="toggleMenu()">📺 YouTube</a>
         <a href="https://www.twitch.tv/chilovvy" target="_blank" onclick="toggleMenu()">🎮 Twitch</a>
-        <a href="https://t.me/gangstarglazunovvv" target="_blank" onclick="toggleMenu()">📱 Telegram</a>
+        
+        <!-- ОБНОВЛЕННАЯ ССЫЛКА НА TELEGRAM В МЕНЮ -->
+        <a href="https://t.me/chillovy" target="_blank" onclick="toggleMenu()">📱 Telegram</a>
+        
         <a href="https://www.tiktok.com/@chilovvy_stream" target="_blank" onclick="toggleMenu()">🎵 TikTok</a>
 
-        <a href="https://www.donationalerts.com/r/chilovvy" target="_blank" class="donate-btn" onclick="toggleMenu()">💝 Поддержать донатом</a>
+        <!-- НАСТРОЙКИ -->
+        <div class="sidebar-settings">
+            <div class="setting-row" onclick="toggleLang()">
+                <span class="setting-label" id="menu_lang_label">🌐 Язык</span>
+                <div class="toggle-box" id="lang-toggler">
+                    <span id="lang-ru-btn" class="active">RU</span>
+                    <span id="lang-en-btn">EN</span>
+                </div>
+            </div>
+            <div class="setting-row" onclick="toggleTheme()">
+                <span class="setting-label" id="menu_theme_label">🎨 Тема</span>
+                <div class="toggle-box" id="theme-toggler">
+                    <span id="theme-dark-btn" class="active">🌙</span>
+                    <span id="theme-light-btn">☀️</span>
+                </div>
+            </div>
+        </div>
+
+        <a href="https://www.donationalerts.com/r/chilovvy" target="_blank" class="donate-btn" onclick="toggleMenu()"><span id="menu_donate">💝 Поддержать донатом</span></a>
     </div>
 
 
@@ -438,41 +618,45 @@
         </div>
         
         <h1>Chilovvy<span>.</span></h1>
-        <div class="subtitle">Стример • Геймер • Твой друг</div>
+        <div class="subtitle" id="subtitle">Стример • Геймер • Твой друг</div>
         
         <div class="socials">
             <a href="https://www.youtube.com/@Chilovvy" class="social-btn" target="_blank">📺 YouTube</a>
             <a href="https://www.twitch.tv/chilovvy" class="social-btn" target="_blank">🎮 Twitch</a>
-            <a href="https://t.me/gangstarglazunovvv" class="social-btn" target="_blank">📱 Telegram</a>
+            
+            <!-- ОБНОВЛЕННАЯ ССЫЛКА НА TELEGRAM НА ГЛАВНОЙ -->
+            <a href="https://t.me/chillovy" class="social-btn" target="_blank">📱 Telegram</a>
+            
             <a href="https://www.tiktok.com/@chilovvy_stream" class="social-btn" target="_blank">🎵 TikTok</a>
         </div>
     </header>
 
     <section class="schedule-section" id="schedule-section">
-        <h2>📅 График стримов</h2>
+        <h2 id="schedule_title">📅 График стримов</h2>
         <div class="stream-message">
-            Ежедневно<br>С вечера до ночи
+            <span id="schedule_msg1">Ежедневно</span><br>
+            <span id="schedule_msg2">С вечера до ночи</span>
         </div>
     </section>
 
     <section class="support-section" id="support-section">
-        <h2>💬 Написать в поддержку</h2>
-        <p>Оставьте сообщение, и я получу его на свою почту!</p>
+        <h2 id="support_title">💬 Написать в поддержку</h2>
+        <p id="support_desc">Оставьте сообщение, и я получу его на свою почту!</p>
         
         <form action="https://formspree.io/f/xojggwvo" method="POST" class="contact-form">
-            <input type="text" name="name" placeholder="Ваше имя" required>
-            <input type="email" name="email" placeholder="Ваш Email (для ответа)" required>
-            <textarea name="message" placeholder="Ваше сообщение..." required></textarea>
-            <button type="submit" class="submit-btn">✉️ Отправить сообщение</button>
+            <input type="text" id="form_name_input" name="name" placeholder="Ваше имя" required>
+            <input type="email" id="form_email_input" name="email" placeholder="Ваш Email (для ответа)" required>
+            <textarea id="form_msg_input" name="message" placeholder="Ваше сообщение..." required></textarea>
+            <button type="submit" class="submit-btn" id="form_btn">✉️ Отправить сообщение</button>
         </form>
     </section>
 
     <div class="footer">
-        Chilovvy © 2026
+        <span id="footer_text">Chilovvy © 2026</span>
     </div>
 
     <!-- ========================================= -->
-    <!-- JAVASCRIPT (МЕНЮ + СВЕЧЕНИЕ ЗА МЫШКОЙ)     -->
+    <!-- JAVASCRIPT                                 -->
     <!-- ========================================= -->
     <script>
         // --- МЕНЮ ---
@@ -497,11 +681,135 @@
         document.addEventListener('mousemove', (e) => {
             const x = e.clientX;
             const y = e.clientY;
-            
-            // Обновляем CSS-переменные, чтобы плавно перемещать градиент
             document.body.style.setProperty('--mouse-x', x + 'px');
             document.body.style.setProperty('--mouse-y', y + 'px');
         });
+
+        // ========================================= //
+        // ПЕРЕКЛЮЧАТЕЛЬ ТЕМЫ (ТЕМНАЯ/СВЕТЛАЯ)        //
+        // ========================================= //
+        function toggleTheme() {
+            const html = document.documentElement;
+            const current = html.getAttribute('data-theme');
+            const newTheme = current === 'light' ? 'dark' : 'light';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeUI(newTheme);
+        }
+
+        function updateThemeUI(theme) {
+            const darkBtn = document.getElementById('theme-dark-btn');
+            const lightBtn = document.getElementById('theme-light-btn');
+            if (theme === 'light') {
+                darkBtn.classList.remove('active');
+                lightBtn.classList.add('active');
+            } else {
+                lightBtn.classList.remove('active');
+                darkBtn.classList.add('active');
+            }
+        }
+
+        // Загрузка сохраненной темы
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light') {
+            document.documentElement.setAttribute('data-theme', 'light');
+            updateThemeUI('light');
+        }
+
+        // ========================================= //
+        // ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКА (RU / EN)             //
+        // ========================================= //
+        const translations = {
+            ru: {
+                title: 'Chilovvy | Стример',
+                subtitle: 'Стример • Геймер • Твой друг',
+                schedule_title: '📅 График стримов',
+                schedule_msg1: 'Ежедневно',
+                schedule_msg2: 'С вечера до ночи',
+                support_title: '💬 Написать в поддержку',
+                support_desc: 'Оставьте сообщение, и я получу его на свою почту!',
+                form_name: 'Ваше имя',
+                form_email: 'Ваш Email (для ответа)',
+                form_msg: 'Ваше сообщение...',
+                form_btn: '✉️ Отправить сообщение',
+                menu_home: 'Главная',
+                menu_schedule: 'График стримов',
+                menu_support: 'Поддержка',
+                menu_donate: '💝 Поддержать донатом',
+                footer: 'Chilovvy © 2026',
+                menu_lang: '🌐 Язык',
+                menu_theme: '🎨 Тема'
+            },
+            en: {
+                title: 'Chilovvy | Streamer',
+                subtitle: 'Streamer • Gamer • Your friend',
+                schedule_title: '📅 Stream Schedule',
+                schedule_msg1: 'Every day',
+                schedule_msg2: 'From evening till night',
+                support_title: '💬 Write to support',
+                support_desc: 'Leave a message and I\'ll get it to my email!',
+                form_name: 'Your name',
+                form_email: 'Your email (for reply)',
+                form_msg: 'Your message...',
+                form_btn: '✉️ Send message',
+                menu_home: 'Home',
+                menu_schedule: 'Stream Schedule',
+                menu_support: 'Support',
+                menu_donate: '💝 Support with donation',
+                footer: 'Chilovvy © 2026',
+                menu_lang: '🌐 Language',
+                menu_theme: '🎨 Theme'
+            }
+        };
+
+        function toggleLang() {
+            const currentLang = localStorage.getItem('lang') || 'ru';
+            const newLang = currentLang === 'ru' ? 'en' : 'ru';
+            localStorage.setItem('lang', newLang);
+            applyLanguage(newLang);
+            updateLangUI(newLang);
+        }
+
+        function applyLanguage(lang) {
+            const t = translations[lang];
+            document.getElementById('page-title').textContent = t.title;
+            document.getElementById('subtitle').textContent = t.subtitle;
+            document.getElementById('schedule_title').textContent = t.schedule_title;
+            document.getElementById('schedule_msg1').textContent = t.schedule_msg1;
+            document.getElementById('schedule_msg2').textContent = t.schedule_msg2;
+            document.getElementById('support_title').textContent = t.support_title;
+            document.getElementById('support_desc').textContent = t.support_desc;
+            document.getElementById('form_name_input').placeholder = t.form_name;
+            document.getElementById('form_email_input').placeholder = t.form_email;
+            document.getElementById('form_msg_input').placeholder = t.form_msg;
+            document.getElementById('form_btn').textContent = t.form_btn;
+            document.getElementById('menu_home').textContent = t.menu_home;
+            document.getElementById('menu_schedule').textContent = t.menu_schedule;
+            document.getElementById('menu_support').textContent = t.menu_support;
+            document.getElementById('menu_donate').textContent = t.menu_donate;
+            document.getElementById('footer_text').textContent = t.footer;
+            document.getElementById('menu_lang_label').textContent = t.menu_lang;
+            document.getElementById('menu_theme_label').textContent = t.menu_theme;
+        }
+
+        function updateLangUI(lang) {
+            const ruBtn = document.getElementById('lang-ru-btn');
+            const enBtn = document.getElementById('lang-en-btn');
+            if (lang === 'en') {
+                ruBtn.classList.remove('active');
+                enBtn.classList.add('active');
+            } else {
+                enBtn.classList.remove('active');
+                ruBtn.classList.add('active');
+            }
+        }
+
+        // Загрузка сохраненного языка
+        const savedLang = localStorage.getItem('lang');
+        if (savedLang === 'en') {
+            applyLanguage('en');
+            updateLangUI('en');
+        }
     </script>
 
 </body>
