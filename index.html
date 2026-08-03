@@ -13,8 +13,10 @@
             --bright-purple: #8b5cf6;
             --soft-lavender: #d8b4e2;
             --accent-pink: #a855f7;
-            --gold: #fbbf24; /* Золотой для кнопки доната */
+            --gold: #fbbf24;
             --white: #ffffff;
+            --mouse-x: 50vw;
+            --mouse-y: 50vh;
         }
 
         * {
@@ -26,12 +28,14 @@
         body {
             font-family: 'Montserrat', sans-serif;
             background-color: var(--dark-purple);
+            background-image: radial-gradient(circle 400px at var(--mouse-x) var(--mouse-y), rgba(139, 92, 246, 0.25), transparent 60%);
             color: var(--soft-lavender);
             display: flex;
             flex-direction: column;
             align-items: center;
             min-height: 100vh;
-            overflow-x: hidden; /* Убираем горизонтальную прокрутку при открытом меню */
+            overflow-x: hidden;
+            transition: background 0.1s ease;
         }
 
         /* ========================================= */
@@ -67,7 +71,6 @@
             fill: var(--white);
         }
 
-        /* Затемнение фона */
         .overlay {
             position: fixed;
             top: 0;
@@ -87,11 +90,10 @@
             visibility: visible;
         }
 
-        /* Само меню */
         .sidebar {
             position: fixed;
             top: 0;
-            left: -320px; /* Скрыто за экраном */
+            left: -320px;
             width: 280px;
             height: 100%;
             background: var(--medium-purple);
@@ -105,7 +107,28 @@
         }
 
         .sidebar.active {
-            left: 0; /* Выезжает на экран */
+            left: 0;
+        }
+
+        /* Логотип внутри меню */
+        .sidebar-logo-container {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: 2px solid var(--bright-purple);
+            background-color: var(--medium-purple);
+            overflow: hidden;
+            margin: 0 auto 15px auto;
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .sidebar-logo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
         .sidebar h2 {
@@ -140,7 +163,7 @@
             color: #1b0a2e;
             text-align: center;
             font-size: 1.1rem;
-            margin-top: auto; /* Прижимает кнопку к низу */
+            margin-top: auto;
             border-radius: 15px;
             border: none;
             box-shadow: 0 0 20px rgba(251, 191, 36, 0.3);
@@ -164,6 +187,8 @@
             width: 100%;
             max-width: 800px;
             text-align: center;
+            position: relative;
+            z-index: 1;
         }
 
         .logo-container {
@@ -252,7 +277,9 @@
             width: 100%;
             max-width: 600px;
             text-align: center;
-            scroll-margin-top: 30px; /* Отступ при нажатии на ссылку в меню */
+            scroll-margin-top: 30px;
+            position: relative;
+            z-index: 1;
         }
 
         .schedule-section h2 {
@@ -271,9 +298,7 @@
             line-height: 1.4;
         }
 
-        /* ========================================= */
-        /* СЕКЦИЯ ФОРМЫ ОБРАТНОЙ СВЯЗИ                */
-        /* ========================================= */
+        /* СЕКЦИЯ ФОРМЫ ОБРАТНОЙ СВЯЗИ */
         .support-section {
             margin-top: 50px;
             padding: 30px 20px;
@@ -284,6 +309,8 @@
             max-width: 600px;
             text-align: center;
             scroll-margin-top: 30px;
+            position: relative;
+            z-index: 1;
         }
 
         .support-section h2 {
@@ -359,9 +386,10 @@
             padding: 30px;
             font-size: 0.9rem;
             color: rgba(255, 255, 255, 0.4);
+            position: relative;
+            z-index: 1;
         }
 
-        /* Адаптив для маленьких экранов */
         @media (max-width: 480px) {
             .menu-btn { top: 15px; left: 15px; width: 40px; height: 40px; }
             .sidebar { width: 240px; }
@@ -370,7 +398,7 @@
 </head>
 <body>
 
-    <!-- Кнопка бургер-меню (3 полоски) -->
+    <!-- Кнопка бургер-меню -->
     <div class="menu-btn" onclick="toggleMenu()">
         <svg viewBox="0 0 100 80" width="30" height="30">
             <rect width="100" height="12" rx="6"></rect>
@@ -379,11 +407,14 @@
         </svg>
     </div>
 
-    <!-- Затемнение фона -->
     <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
 
-    <!-- Выдвигающееся меню -->
     <div class="sidebar" id="sidebar">
+        <!-- Логотип в меню -->
+        <div class="sidebar-logo-container">
+            <img src="https://ndbx.ru/_next/image?url=https%3A%2F%2Fstatic-cdn.jtvnw.net%2Fjtv_user_pictures%2Fc9a60268-55b8-4a5b-bad7-f51662d644b5-profile_image-300x300.png&w=1920&q=75" alt="Логотип Chilovvy">
+        </div>
+        
         <h2>Chilovvy<span>.</span></h2>
         
         <a href="#top" onclick="toggleMenu()">🏠 Главная</a>
@@ -397,13 +428,11 @@
         <a href="https://t.me/gangstarglazunovvv" target="_blank" onclick="toggleMenu()">📱 Telegram</a>
         <a href="https://www.tiktok.com/@chilovvy_stream" target="_blank" onclick="toggleMenu()">🎵 TikTok</a>
 
-        <!-- Кнопка доната (золотая) -->
         <a href="https://www.donationalerts.com/r/chilovvy" target="_blank" class="donate-btn" onclick="toggleMenu()">💝 Поддержать донатом</a>
     </div>
 
 
     <header id="top">
-        <!-- Логотип по ссылке -->
         <div class="logo-container">
             <img src="https://ndbx.ru/_next/image?url=https%3A%2F%2Fstatic-cdn.jtvnw.net%2Fjtv_user_pictures%2Fc9a60268-55b8-4a5b-bad7-f51662d644b5-profile_image-300x300.png&w=1920&q=75" alt="Логотип Chilovvy">
         </div>
@@ -419,7 +448,6 @@
         </div>
     </header>
 
-    <!-- Расписание (добавлен ID для меню) -->
     <section class="schedule-section" id="schedule-section">
         <h2>📅 График стримов</h2>
         <div class="stream-message">
@@ -427,19 +455,14 @@
         </div>
     </section>
 
-    <!-- ФОРМА ОБРАТНОЙ СВЯЗИ (добавлен ID для меню) -->
     <section class="support-section" id="support-section">
         <h2>💬 Написать в поддержку</h2>
         <p>Оставьте сообщение, и я получу его на свою почту!</p>
         
         <form action="https://formspree.io/f/xojggwvo" method="POST" class="contact-form">
-            
             <input type="text" name="name" placeholder="Ваше имя" required>
-            
             <input type="email" name="email" placeholder="Ваш Email (для ответа)" required>
-            
             <textarea name="message" placeholder="Ваше сообщение..." required></textarea>
-            
             <button type="submit" class="submit-btn">✉️ Отправить сообщение</button>
         </form>
     </section>
@@ -449,9 +472,10 @@
     </div>
 
     <!-- ========================================= -->
-    <!-- JAVASCRIPT ДЛЯ РАБОТЫ МЕНЮ                  -->
+    <!-- JAVASCRIPT (МЕНЮ + СВЕЧЕНИЕ ЗА МЫШКОЙ)     -->
     <!-- ========================================= -->
     <script>
+        // --- МЕНЮ ---
         function toggleMenu() {
             const sidebar = document.getElementById('sidebar');
             const overlay = document.getElementById('overlay');
@@ -460,14 +484,26 @@
             sidebar.classList.toggle('active');
             overlay.classList.toggle('active');
             
-            // Блокируем прокрутку страницы при открытом меню
             if (sidebar.classList.contains('active')) {
                 body.style.overflow = 'hidden';
             } else {
                 body.style.overflow = 'auto';
             }
         }
+
+        // ========================================= //
+        // ИНТЕРАКТИВНОЕ СВЕЧЕНИЕ ЗА МЫШКОЙ           //
+        // ========================================= //
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX;
+            const y = e.clientY;
+            
+            // Обновляем CSS-переменные, чтобы плавно перемещать градиент
+            document.body.style.setProperty('--mouse-x', x + 'px');
+            document.body.style.setProperty('--mouse-y', y + 'px');
+        });
     </script>
 
 </body>
+</html>
 </html>
