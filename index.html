@@ -111,7 +111,6 @@
             transition: all 0.2s ease;
             font-size: 1.1rem;
             backdrop-filter: blur(5px);
-            cursor: pointer;
         }
 
         .social-btn:hover {
@@ -148,81 +147,93 @@
             line-height: 1.4;
         }
 
+        /* ========================================= */
+        /* СЕКЦИЯ ФОРМЫ ОБРАТНОЙ СВЯЗИ                */
+        /* ========================================= */
+        .support-section {
+            margin-top: 50px;
+            padding: 30px 20px;
+            background: rgba(27, 10, 46, 0.8);
+            border: 2px solid var(--medium-purple);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        .support-section h2 {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .support-section p {
+            color: var(--soft-lavender);
+            margin-bottom: 25px;
+            font-size: 1rem;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid var(--bright-purple);
+            background: rgba(59, 30, 94, 0.4);
+            color: var(--white);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s ease;
+        }
+
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: var(--accent-pink);
+            background: rgba(59, 30, 94, 0.7);
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.2);
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .submit-btn {
+            padding: 15px;
+            background: var(--bright-purple);
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .submit-btn:hover {
+            background: var(--accent-pink);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(168, 85, 247, 0.3);
+        }
+
         .footer {
             margin-top: auto;
             padding: 30px;
             font-size: 0.9rem;
             color: rgba(255, 255, 255, 0.4);
-        }
-
-        /* ========================================= */
-        /* СТИЛИ ДЛЯ ВСПЛЫВАЮЩЕГО ОКНА (МОДАЛЬНОГО)   */
-        /* ========================================= */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.7);
-            backdrop-filter: blur(5px);
-            z-index: 9999;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .modal-overlay.active {
-            display: flex;
-        }
-
-        .modal-content {
-            background: var(--medium-purple);
-            padding: 40px;
-            border-radius: 25px;
-            text-align: center;
-            border: 2px solid var(--bright-purple);
-            box-shadow: 0 0 50px rgba(139, 92, 246, 0.4);
-            color: var(--white);
-            max-width: 450px;
-            width: 90%;
-            position: relative;
-            animation: fadeIn 0.3s ease;
-        }
-
-        .modal-content h3 {
-            font-size: 1.6rem;
-            margin-bottom: 10px;
-        }
-
-        .modal-content p {
-            color: var(--soft-lavender);
-            font-size: 1.2rem;
-            margin-bottom: 25px;
-        }
-
-        .modal-close-btn {
-            background: transparent;
-            border: 1px solid var(--accent-pink);
-            color: var(--accent-pink);
-            padding: 10px 30px;
-            border-radius: 30px;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 700;
-        }
-
-        .modal-close-btn:hover {
-            background: var(--accent-pink);
-            color: var(--white);
-            box-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: scale(0.9); }
-            to { opacity: 1; transform: scale(1); }
         }
     </style>
 </head>
@@ -238,9 +249,7 @@
         <div class="subtitle">Стример • Геймер • Твой друг</div>
         
         <div class="socials">
-            <!-- YouTube теперь ведет на канал -->
             <a href="https://www.youtube.com/@Chilovvy" class="social-btn" target="_blank">📺 YouTube</a>
-            
             <a href="https://www.twitch.tv/chilovvy" class="social-btn" target="_blank">🎮 Twitch</a>
             <a href="https://t.me/gangstarglazunovvv" class="social-btn" target="_blank">📱 Telegram</a>
             <a href="https://www.tiktok.com/@chilovvy_stream" class="social-btn" target="_blank">🎵 TikTok</a>
@@ -253,6 +262,25 @@
         <div class="stream-message">
             Ежедневно<br>С вечера до ночи
         </div>
+    </section>
+
+    <!-- ========================================= -->
+    <!-- ФОРМА ОБРАТНОЙ СВЯЗИ                       -->
+    <!-- ========================================= -->
+    <section class="support-section">
+        <h2>💬 Написать в поддержку</h2>
+        <p>Оставьте сообщение, и я получу его на свою почту!</p>
+        
+        <form action="https://formspree.io/f/xojggwvo" method="POST" class="contact-form">
+            
+            <input type="text" name="name" placeholder="Ваше имя" required>
+            
+            <input type="email" name="email" placeholder="Ваш Email (для ответа)" required>
+            
+            <textarea name="message" placeholder="Ваше сообщение..." required></textarea>
+            
+            <button type="submit" class="submit-btn">✉️ Отправить сообщение</button>
+        </form>
     </section>
 
     <div class="footer">
