@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chilovvy | Стример</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Основные фиолетовые оттенки */
+        :root {
+            --dark-purple: #1b0a2e;
+            --medium-purple: #3b1e5e;
+            --bright-purple: #8b5cf6;
+            --soft-lavender: #d8b4e2;
+            --accent-pink: #a855f7;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--dark-purple);
+            color: var(--soft-lavender);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Хедер с логотипом */
+        header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 20px;
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+        }
+
+        .logo-container {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid var(--bright-purple);
+            background-color: var(--medium-purple);
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.4);
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .logo-container:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--white);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            letter-spacing: 2px;
+        }
+
+        h1 span {
+            color: var(--bright-purple);
+        }
+
+        .subtitle {
+            margin-top: 10px;
+            font-size: 1.1rem;
+            background: var(--medium-purple);
+            padding: 8px 20px;
+            border-radius: 30px;
+            display: inline-block;
+        }
+
+        /* Ссылки на соцсети */
+        .socials {
+            margin-top: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .social-btn {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            background: rgba(59, 30, 94, 0.6);
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 12px;
+            border: 1px solid var(--bright-purple);
+            transition: all 0.2s ease;
+            font-size: 1.1rem;
+            backdrop-filter: blur(5px);
+            cursor: pointer;
+        }
+
+        .social-btn:hover {
+            background: var(--bright-purple);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(139, 92, 246, 0.3);
+        }
+
+        /* Секция расписания */
+        .schedule-section {
+            margin-top: 50px;
+            padding: 20px;
+            background: rgba(27, 10, 46, 0.8);
+            border: 2px solid var(--medium-purple);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        .schedule-section h2 {
+            margin-bottom: 20px;
+            color: var(--white);
+            font-size: 1.5rem;
+        }
+
+        .stream-message {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--accent-pink);
+            padding: 30px 0;
+            letter-spacing: 1px;
+            text-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
+            line-height: 1.4;
+        }
+
+        .footer {
+            margin-top: auto;
+            padding: 30px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* ========================================= */
+        /* СТИЛИ ДЛЯ ВСПЛЫВАЮЩЕГО ОКНА (МОДАЛЬНОГО)   */
+        /* ========================================= */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--medium-purple);
+            padding: 40px;
+            border-radius: 25px;
+            text-align: center;
+            border: 2px solid var(--bright-purple);
+            box-shadow: 0 0 50px rgba(139, 92, 246, 0.4);
+            color: var(--white);
+            max-width: 450px;
+            width: 90%;
+            position: relative;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content h3 {
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+        }
+
+        .modal-content p {
+            color: var(--soft-lavender);
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+        }
+
+        .modal-close-btn {
+            background: transparent;
+            border: 1px solid var(--accent-pink);
+            color: var(--accent-pink);
+            padding: 10px 30px;
+            border-radius: 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        .modal-close-btn:hover {
+            background: var(--accent-pink);
+            color: var(--white);
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <!-- Логотип по ссылке -->
+        <div class="logo-container">
+            <img src="https://ndbx.ru/_next/image?url=https%3A%2F%2Fstatic-cdn.jtvnw.net%2Fjtv_user_pictures%2Fc9a60268-55b8-4a5b-bad7-f51662d644b5-profile_image-300x300.png&w=1920&q=75" alt="Логотип Chilovvy">
+        </div>
+        
+        <h1>Chilovvy<span>.</span></h1>
+        <div class="subtitle">Стример • Геймер • Твой друг</div>
+        
+        <div class="socials">
+            <a href="javascript:void(0)" onclick="openModal()" class="social-btn">📺 YouTube</a>
+            <a href="https://www.twitch.tv/chilovvy" class="social-btn" target="_blank">🎮 Twitch</a>
+            <a href="javascript:void(0)" onclick="openModal()" class="social-btn">📱 Telegram</a>
+            <a href="javascript:void(0)" onclick="openModal()" class="social-btn">🐦 X (Twitter)</a>
+        </div>
+    </header>
+
+    <!-- Расписание с исправленной опечаткой -->
+    <section class="schedule-section">
+        <h2>📅 График стримов</h2>
+        <div class="stream-message">
+            Ежедневно<br>С вечера до ночи
+        </div>
+    </section>
+
+    <div class="footer">
+        Chilovvy © 2026
+    </div>
+
+    <!-- ========================================= -->
+    <!-- МОДАЛЬНОЕ ОКНО                             -->
+    <!-- ========================================= -->
+    <div id="myModal" class="modal-overlay" onclick="closeModalOutside(event)">
+        <div class="modal-content">
+            <h3>🌐 В разработке</h3>
+            <p>Пока что нету ожидайте)</p>
+            <button class="modal-close-btn" onclick="closeModal()">Закрыть</button>
+        </div>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- JAVASCRIPT                                 -->
+    <!-- ========================================= -->
+    <script>
+        function openModal() {
+            document.getElementById('myModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('myModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function closeModalOutside(event) {
+            if (event.target === document.getElementById('myModal')) {
+                closeModal();
+            }
+        }
+    </script>
+
+</body>
+</html>
