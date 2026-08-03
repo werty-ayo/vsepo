@@ -13,6 +13,7 @@
             --bright-purple: #8b5cf6;
             --soft-lavender: #d8b4e2;
             --accent-pink: #a855f7;
+            --gold: #fbbf24; /* Золотой для кнопки доната */
             --white: #ffffff;
         }
 
@@ -30,9 +31,131 @@
             flex-direction: column;
             align-items: center;
             min-height: 100vh;
+            overflow-x: hidden; /* Убираем горизонтальную прокрутку при открытом меню */
         }
 
-        /* Хедер с логотипом */
+        /* ========================================= */
+        /* БУРГЕР-МЕНЮ И БОКОВАЯ ПАНЕЛЬ              */
+        /* ========================================= */
+        .menu-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 45px;
+            height: 45px;
+            background: rgba(59, 30, 94, 0.8);
+            border: 1px solid var(--bright-purple);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 1001;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .menu-btn:hover {
+            background: var(--bright-purple);
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+        }
+
+        .menu-btn svg {
+            width: 25px;
+            height: 25px;
+            fill: var(--white);
+        }
+
+        /* Затемнение фона */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(3px);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Само меню */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -320px; /* Скрыто за экраном */
+            width: 280px;
+            height: 100%;
+            background: var(--medium-purple);
+            border-right: 2px solid var(--bright-purple);
+            z-index: 1000;
+            padding: 90px 20px 30px;
+            display: flex;
+            flex-direction: column;
+            transition: left 0.3s ease;
+            box-shadow: 4px 0 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .sidebar.active {
+            left: 0; /* Выезжает на экран */
+        }
+
+        .sidebar h2 {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .sidebar h2 span {
+            color: var(--bright-purple);
+        }
+
+        .sidebar a {
+            color: var(--soft-lavender);
+            text-decoration: none;
+            padding: 12px 15px;
+            border-radius: 10px;
+            font-weight: 700;
+            transition: all 0.2s ease;
+            margin-bottom: 5px;
+        }
+
+        .sidebar a:hover {
+            background: rgba(139, 92, 246, 0.2);
+            color: var(--white);
+            transform: translateX(5px);
+        }
+
+        .sidebar .donate-btn {
+            background: var(--gold);
+            color: #1b0a2e;
+            text-align: center;
+            font-size: 1.1rem;
+            margin-top: auto; /* Прижимает кнопку к низу */
+            border-radius: 15px;
+            border: none;
+            box-shadow: 0 0 20px rgba(251, 191, 36, 0.3);
+        }
+
+        .sidebar .donate-btn:hover {
+            background: #fcd34d;
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(251, 191, 36, 0.6);
+            color: var(--dark-purple);
+        }
+
+        /* ========================================= */
+        /* ОСНОВНОЙ КОНТЕНТ                          */
+        /* ========================================= */
         header {
             display: flex;
             flex-direction: column;
@@ -129,6 +252,7 @@
             width: 100%;
             max-width: 600px;
             text-align: center;
+            scroll-margin-top: 30px; /* Отступ при нажатии на ссылку в меню */
         }
 
         .schedule-section h2 {
@@ -159,6 +283,7 @@
             width: 100%;
             max-width: 600px;
             text-align: center;
+            scroll-margin-top: 30px;
         }
 
         .support-section h2 {
@@ -235,11 +360,49 @@
             font-size: 0.9rem;
             color: rgba(255, 255, 255, 0.4);
         }
+
+        /* Адаптив для маленьких экранов */
+        @media (max-width: 480px) {
+            .menu-btn { top: 15px; left: 15px; width: 40px; height: 40px; }
+            .sidebar { width: 240px; }
+        }
     </style>
 </head>
 <body>
 
-    <header>
+    <!-- Кнопка бургер-меню (3 полоски) -->
+    <div class="menu-btn" onclick="toggleMenu()">
+        <svg viewBox="0 0 100 80" width="30" height="30">
+            <rect width="100" height="12" rx="6"></rect>
+            <rect y="30" width="100" height="12" rx="6"></rect>
+            <rect y="60" width="100" height="12" rx="6"></rect>
+        </svg>
+    </div>
+
+    <!-- Затемнение фона -->
+    <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+    <!-- Выдвигающееся меню -->
+    <div class="sidebar" id="sidebar">
+        <h2>Chilovvy<span>.</span></h2>
+        
+        <a href="#top" onclick="toggleMenu()">🏠 Главная</a>
+        <a href="#schedule-section" onclick="toggleMenu()">📅 График стримов</a>
+        <a href="#support-section" onclick="toggleMenu()">💬 Поддержка</a>
+        
+        <hr style="border-color: var(--medium-purple); margin: 15px 0; opacity: 0.5;">
+        
+        <a href="https://www.youtube.com/@Chilovvy" target="_blank" onclick="toggleMenu()">📺 YouTube</a>
+        <a href="https://www.twitch.tv/chilovvy" target="_blank" onclick="toggleMenu()">🎮 Twitch</a>
+        <a href="https://t.me/gangstarglazunovvv" target="_blank" onclick="toggleMenu()">📱 Telegram</a>
+        <a href="https://www.tiktok.com/@chilovvy_stream" target="_blank" onclick="toggleMenu()">🎵 TikTok</a>
+
+        <!-- Кнопка доната (золотая) -->
+        <a href="https://www.donationalerts.com/r/chilovvy" target="_blank" class="donate-btn" onclick="toggleMenu()">💝 Поддержать донатом</a>
+    </div>
+
+
+    <header id="top">
         <!-- Логотип по ссылке -->
         <div class="logo-container">
             <img src="https://ndbx.ru/_next/image?url=https%3A%2F%2Fstatic-cdn.jtvnw.net%2Fjtv_user_pictures%2Fc9a60268-55b8-4a5b-bad7-f51662d644b5-profile_image-300x300.png&w=1920&q=75" alt="Логотип Chilovvy">
@@ -256,18 +419,16 @@
         </div>
     </header>
 
-    <!-- Расписание -->
-    <section class="schedule-section">
+    <!-- Расписание (добавлен ID для меню) -->
+    <section class="schedule-section" id="schedule-section">
         <h2>📅 График стримов</h2>
         <div class="stream-message">
             Ежедневно<br>С вечера до ночи
         </div>
     </section>
 
-    <!-- ========================================= -->
-    <!-- ФОРМА ОБРАТНОЙ СВЯЗИ                       -->
-    <!-- ========================================= -->
-    <section class="support-section">
+    <!-- ФОРМА ОБРАТНОЙ СВЯЗИ (добавлен ID для меню) -->
+    <section class="support-section" id="support-section">
         <h2>💬 Написать в поддержку</h2>
         <p>Оставьте сообщение, и я получу его на свою почту!</p>
         
@@ -286,6 +447,27 @@
     <div class="footer">
         Chilovvy © 2026
     </div>
+
+    <!-- ========================================= -->
+    <!-- JAVASCRIPT ДЛЯ РАБОТЫ МЕНЮ                  -->
+    <!-- ========================================= -->
+    <script>
+        function toggleMenu() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('overlay');
+            const body = document.body;
+
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+            
+            // Блокируем прокрутку страницы при открытом меню
+            if (sidebar.classList.contains('active')) {
+                body.style.overflow = 'hidden';
+            } else {
+                body.style.overflow = 'auto';
+            }
+        }
+    </script>
 
 </body>
 </html>
