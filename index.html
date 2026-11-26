@@ -3,33 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title id="page-title">Chilovvy | Стример</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <title id="page-title">vsepo | Стример</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
-        /* ОСНОВНЫЕ ПЕРЕМЕННЫЕ (ТЕМНАЯ ТЕМА ПО УМОЛЧАНИЮ) */
+        /* ОСНОВНЫЕ ПЕРЕМЕННЫЕ (ТЕМНАЯ ТЕМА) */
         :root {
-            --dark-purple: #1b0a2e;
-            --medium-purple: #3b1e5e;
-            --bright-purple: #8b5cf6;
-            --soft-lavender: #d8b4e2;
-            --accent-pink: #a855f7;
-            --gold: #fbbf24;
-            --white: #ffffff;
+            --bg-color: #0a0a0c;
+            --surface-color: #121216;
+            --text-main: #ffffff;
+            --text-muted: #a0a0a8;
+            --accent-pink: #ff2a75;
+            --accent-blue: #2a5cff;
+            --border-color: rgba(255, 255, 255, 0.08);
             --mouse-x: 50vw;
             --mouse-y: 50vh;
         }
 
-        /* НОВАЯ, СТИЛЬНАЯ СВЕТЛАЯ ТЕМА */
+        /* СВЕТЛАЯ ТЕМА */
         [data-theme="light"] {
-            --dark-purple: #f8f6fc; /* Мягкий фиолетово-белый фон */
-            --medium-purple: #ffffff; /* Чисто белый фон для карточек и меню */
-            --bright-purple: #7c3aed; /* Яркий фиолетовый для акцентов */
-            --soft-lavender: #4b5563; /* Темно-серый для удобного чтения */
-            --accent-pink: #7c3aed; /* Фиолетовый для выделений */
-            --white: #1f2937; /* Насыщенный темно-серый для заголовков */
+            --bg-color: #f4f4f6;
+            --surface-color: #ffffff;
+            --text-main: #1a1a1e;
+            --text-muted: #5a5a65;
+            --accent-pink: #e01e64;
+            --accent-blue: #1a47d6;
+            --border-color: rgba(0, 0, 0, 0.08);
         }
 
-        /* ПЛАВНАЯ СМЕНА ЦВЕТОВ */
         * {
             margin: 0;
             padding: 0;
@@ -37,21 +37,35 @@
         }
 
         body {
-            font-family: 'Montserrat', sans-serif;
-            background-color: var(--dark-purple);
-            background-image: radial-gradient(circle 400px at var(--mouse-x) var(--mouse-y), rgba(139, 92, 246, 0.25), transparent 60%);
-            color: var(--soft-lavender);
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
             display: flex;
             flex-direction: column;
             align-items: center;
             min-height: 100vh;
             overflow-x: hidden;
-            transition: background-color 0.3s ease, color 0.3s ease, background-image 0.3s ease;
+            transition: background-color 0.3s ease, color 0.3s ease;
         }
 
-        /* Свечение для светлой темы (более мягкое) */
-        [data-theme="light"] body {
-            background-image: radial-gradient(circle 400px at var(--mouse-x) var(--mouse-y), rgba(124, 58, 237, 0.12), transparent 60%);
+        /* ========================================= */
+        /* БАННЕР                                    */
+        /* ========================================= */
+        .banner {
+            width: 100%;
+            height: 380px;
+            background-image: url('banner.jpg');
+            background-size: cover;
+            background-position: center 20%;
+            background-repeat: no-repeat;
+            position: relative;
+        }
+
+        .banner::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, var(--bg-color) 0%, transparent 70%);
         }
 
         /* ========================================= */
@@ -63,36 +77,33 @@
             left: 20px;
             width: 45px;
             height: 45px;
-            background: rgba(59, 30, 94, 0.8);
-            border: 1px solid var(--bright-purple);
-            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
             display: flex;
             justify-content: center;
             align-items: center;
             cursor: pointer;
             z-index: 1001;
             transition: all 0.3s ease;
-            backdrop-filter: blur(5px);
+            backdrop-filter: blur(10px);
         }
 
         .menu-btn:hover {
-            background: var(--bright-purple);
-            transform: scale(1.1);
-            box-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+            background: var(--accent-pink);
+            border-color: var(--accent-pink);
+            transform: scale(1.05);
         }
 
         .menu-btn svg {
             width: 25px;
             height: 25px;
-            fill: var(--white);
+            fill: var(--text-main);
         }
 
         .overlay {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             background: rgba(0, 0, 0, 0.7);
             backdrop-filter: blur(3px);
             z-index: 999;
@@ -112,111 +123,91 @@
             left: -320px;
             width: 280px;
             height: 100%;
-            background: var(--medium-purple);
-            border-right: 2px solid var(--bright-purple);
+            background: var(--surface-color);
+            border-right: 1px solid var(--border-color);
             z-index: 1000;
             padding: 90px 20px 30px;
             display: flex;
             flex-direction: column;
-            transition: left 0.3s ease;
-            box-shadow: 4px 0 30px rgba(0, 0, 0, 0.5);
+            transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 10px 0 30px rgba(0, 0, 0, 0.5);
         }
 
         .sidebar.active {
             left: 0;
         }
 
-        [data-theme="light"] .sidebar {
-            box-shadow: 4px 0 20px rgba(124, 58, 237, 0.08);
-        }
-
-        .sidebar-logo-container {
+        .sidebar-logo {
             width: 70px;
             height: 70px;
-            border-radius: 50%;
-            border: 2px solid var(--bright-purple);
-            background-color: var(--medium-purple);
+            border-radius: 18px;
             overflow: hidden;
             margin: 0 auto 15px auto;
-            box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            border: 2px solid var(--accent-pink);
+            background: #000;
         }
 
-        .sidebar-logo-container img {
+        .sidebar-logo img {
             width: 100%;
             height: 100%;
             object-fit: cover;
         }
 
         .sidebar h2 {
-            color: var(--white);
+            color: var(--text-main);
             font-size: 1.5rem;
             margin-bottom: 25px;
             text-align: center;
+            font-weight: 900;
         }
 
         .sidebar h2 span {
-            color: var(--bright-purple);
+            color: var(--accent-pink);
         }
 
         .sidebar a {
-            color: var(--soft-lavender);
+            color: var(--text-muted);
             text-decoration: none;
             padding: 12px 15px;
             border-radius: 10px;
             font-weight: 700;
             transition: all 0.2s ease;
             margin-bottom: 5px;
+            font-size: 0.95rem;
         }
 
         .sidebar a:hover {
-            background: rgba(139, 92, 246, 0.2);
-            color: var(--white);
+            background: rgba(255, 42, 117, 0.1);
+            color: var(--text-main);
             transform: translateX(5px);
         }
 
-        [data-theme="light"] .sidebar a:hover {
-            background: rgba(124, 58, 237, 0.1);
-            color: var(--white);
-        }
-
         .sidebar .donate-btn {
-            background: var(--gold);
-            color: #1b0a2e;
+            background: var(--accent-pink);
+            color: #fff;
             text-align: center;
-            font-size: 1.1rem;
+            font-size: 1rem;
             margin-top: 10px;
-            border-radius: 15px;
+            border-radius: 12px;
             border: none;
-            box-shadow: 0 0 20px rgba(251, 191, 36, 0.3);
+            box-shadow: 0 0 20px rgba(255, 42, 117, 0.3);
             transition: all 0.2s ease;
         }
 
         .sidebar .donate-btn:hover {
-            background: #fcd34d;
-            transform: scale(1.05);
-            box-shadow: 0 0 30px rgba(251, 191, 36, 0.6);
-            color: var(--dark-purple);
+            background: #ff4d8d;
+            transform: scale(1.02);
+            box-shadow: 0 0 30px rgba(255, 42, 117, 0.6);
         }
 
-        /* ========================================= */
-        /* НАСТРОЙКИ (ЯЗЫК И ТЕМА) В МЕНЮ             */
-        /* ========================================= */
         .sidebar-settings {
             margin-top: auto;
             padding: 15px 0;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
             display: flex;
             flex-direction: column;
             gap: 10px;
-        }
-
-        [data-theme="light"] .sidebar-settings {
-            border-top: 1px solid #e5e7eb;
-            border-bottom: 1px solid #e5e7eb;
         }
 
         .setting-row {
@@ -230,30 +221,22 @@
         }
 
         .setting-row:hover {
-            background: rgba(139, 92, 246, 0.15);
-        }
-
-        [data-theme="light"] .setting-row:hover {
-            background: rgba(124, 58, 237, 0.08);
+            background: rgba(255, 255, 255, 0.05);
         }
 
         .setting-label {
             font-weight: 700;
-            font-size: 0.9rem;
-            color: var(--soft-lavender);
+            font-size: 0.85rem;
+            color: var(--text-muted);
         }
 
         .toggle-box {
             display: flex;
-            background: var(--dark-purple);
+            background: var(--bg-color);
             padding: 4px;
             border-radius: 20px;
             gap: 4px;
-            border: 1px solid var(--bright-purple);
-        }
-
-        [data-theme="light"] .toggle-box {
-            background: #f3f4f6;
+            border: 1px solid var(--border-color);
         }
 
         .toggle-box span {
@@ -262,15 +245,14 @@
             font-size: 0.75rem;
             font-weight: 700;
             transition: all 0.3s ease;
-            color: var(--soft-lavender);
+            color: var(--text-muted);
             opacity: 0.6;
         }
 
         .toggle-box span.active {
-            background: var(--bright-purple);
+            background: var(--accent-pink);
             color: #ffffff;
             opacity: 1;
-            box-shadow: 0 0 10px rgba(139, 92, 246, 0.3);
         }
 
         /* ========================================= */
@@ -280,117 +262,110 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 30px 20px;
+            padding: 0 20px 30px;
             width: 100%;
             max-width: 800px;
             text-align: center;
             position: relative;
-            z-index: 1;
+            z-index: 2;
+            margin-top: -100px;
         }
 
-        .logo-container {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            border: 4px solid var(--bright-purple);
-            background-color: var(--medium-purple);
-            overflow: hidden;
-            box-shadow: 0 0 30px rgba(139, 92, 246, 0.4);
-            margin-bottom: 20px;
-            transition: transform 0.3s ease;
+        .avatar-link {
+            display: block;
+            text-decoration: none;
             cursor: pointer;
+            transition: transform 0.3s ease;
+            margin-bottom: 20px;
         }
 
-        .logo-container:hover {
+        .avatar-link:hover {
             transform: scale(1.05);
         }
 
-        .logo-container img {
-            width: 100%;
-            height: 100%;
+        .avatar-wrapper {
+            padding: 4px;
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-blue));
+            border-radius: 24px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+        }
+
+        .avatar {
+            width: 180px;
+            height: 180px;
+            border-radius: 20px;
             object-fit: cover;
+            display: block;
+            background-color: #000;
         }
 
         h1 {
-            font-size: 2.5rem;
+            font-size: 3rem;
             font-weight: 900;
-            color: var(--white);
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-            letter-spacing: 2px;
-        }
-
-        [data-theme="light"] h1 {
-            text-shadow: none;
+            letter-spacing: 1px;
+            color: var(--text-main);
+            text-transform: lowercase;
         }
 
         h1 span {
-            color: var(--bright-purple);
+            color: var(--accent-pink);
         }
 
         .subtitle {
             margin-top: 10px;
-            font-size: 1.1rem;
-            background: var(--medium-purple);
-            padding: 8px 20px;
-            border-radius: 30px;
-            display: inline-block;
-        }
-
-        [data-theme="light"] .subtitle {
-            background: rgba(124, 58, 237, 0.1);
-            border: 1px solid rgba(124, 58, 237, 0.2);
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
         }
 
         /* Ссылки на соцсети */
         .socials {
             margin-top: 40px;
-            display: flex;
-            flex-direction: column;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
             gap: 15px;
             width: 100%;
-            max-width: 400px;
+            max-width: 500px;
         }
 
         .social-btn {
             display: flex;
             justify-content: center;
             align-items: center;
+            gap: 10px;
             padding: 15px;
-            background: rgba(59, 30, 94, 0.6);
-            color: var(--white);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
             text-decoration: none;
             font-weight: 700;
             border-radius: 12px;
-            border: 1px solid var(--bright-purple);
-            transition: all 0.2s ease;
-            font-size: 1.1rem;
-            backdrop-filter: blur(5px);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            backdrop-filter: blur(10px);
         }
 
         .social-btn:hover {
-            background: var(--bright-purple);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--accent-pink);
             transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(139, 92, 246, 0.3);
+            box-shadow: 0 8px 20px rgba(255, 42, 117, 0.15);
         }
 
-        [data-theme="light"] .social-btn {
-            background: rgba(124, 58, 237, 0.08);
-            color: var(--white);
-            backdrop-filter: none;
-        }
-
-        [data-theme="light"] .social-btn:hover {
-            background: var(--bright-purple);
-            color: #ffffff;
-            box-shadow: 0 8px 20px rgba(124, 58, 237, 0.2);
+        .social-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
         }
 
         /* Секция расписания */
         .schedule-section {
             margin-top: 50px;
-            padding: 20px;
-            background: rgba(27, 10, 46, 0.8);
-            border: 2px solid var(--medium-purple);
+            padding: 30px 20px;
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
             border-radius: 20px;
             width: 100%;
             max-width: 600px;
@@ -398,18 +373,11 @@
             scroll-margin-top: 30px;
             position: relative;
             z-index: 1;
-            transition: background-color 0.3s ease, border 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        [data-theme="light"] .schedule-section {
-            background: var(--medium-purple);
-            border-color: rgba(124, 58, 237, 0.2);
-            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.06);
         }
 
         .schedule-section h2 {
             margin-bottom: 20px;
-            color: var(--white);
+            color: var(--text-main);
             font-size: 1.5rem;
         }
 
@@ -417,22 +385,17 @@
             font-size: 1.6rem;
             font-weight: 900;
             color: var(--accent-pink);
-            padding: 30px 0;
+            padding: 20px 0;
             letter-spacing: 1px;
-            text-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
             line-height: 1.4;
-        }
-
-        [data-theme="light"] .stream-message {
-            text-shadow: 0 0 20px rgba(124, 58, 237, 0.15);
         }
 
         /* СЕКЦИЯ ФОРМЫ ОБРАТНОЙ СВЯЗИ */
         .support-section {
             margin-top: 50px;
             padding: 30px 20px;
-            background: rgba(27, 10, 46, 0.8);
-            border: 2px solid var(--medium-purple);
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
             border-radius: 20px;
             width: 100%;
             max-width: 600px;
@@ -440,23 +403,16 @@
             scroll-margin-top: 30px;
             position: relative;
             z-index: 1;
-            transition: background-color 0.3s ease, border 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        [data-theme="light"] .support-section {
-            background: var(--medium-purple);
-            border-color: rgba(124, 58, 237, 0.2);
-            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.06);
         }
 
         .support-section h2 {
-            color: var(--white);
+            color: var(--text-main);
             font-size: 1.5rem;
             margin-bottom: 10px;
         }
 
         .support-section p {
-            color: var(--soft-lavender);
+            color: var(--text-muted);
             margin-bottom: 25px;
             font-size: 1rem;
         }
@@ -472,87 +428,73 @@
             width: 100%;
             padding: 15px;
             border-radius: 12px;
-            border: 1px solid var(--bright-purple);
-            background: rgba(59, 30, 94, 0.4);
-            color: var(--white);
-            font-family: 'Montserrat', sans-serif;
+            border: 1px solid var(--border-color);
+            background: rgba(0, 0, 0, 0.2);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
             font-size: 1rem;
             outline: none;
             transition: 0.3s ease;
         }
 
-        [data-theme="light"] .contact-form input,
-        [data-theme="light"] .contact-form textarea {
-            background: #f9fafb;
-            border-color: #d1d5db;
-            color: var(--white);
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: var(--accent-pink);
+            box-shadow: 0 0 15px rgba(255, 42, 117, 0.1);
         }
 
         .contact-form input::placeholder,
         .contact-form textarea::placeholder {
-            color: rgba(255, 255, 255, 0.5);
-            transition: color 0.3s ease;
-        }
-
-        [data-theme="light"] .contact-form input::placeholder,
-        [data-theme="light"] .contact-form textarea::placeholder {
-            color: rgba(31, 41, 55, 0.4);
-        }
-
-        .contact-form input:focus,
-        .contact-form textarea:focus {
-            border-color: var(--accent-pink);
-            background: rgba(59, 30, 94, 0.7);
-            box-shadow: 0 0 15px rgba(168, 85, 247, 0.2);
-        }
-
-        [data-theme="light"] .contact-form input:focus,
-        [data-theme="light"] .contact-form textarea:focus {
-            background: #ffffff;
-            border-color: var(--bright-purple);
-            box-shadow: 0 0 15px rgba(124, 58, 237, 0.1);
+            color: var(--text-muted);
+            opacity: 0.6;
         }
 
         .contact-form textarea {
             resize: vertical;
-            min-height: 100px;
+            min-height: 120px;
         }
 
         .submit-btn {
             padding: 15px;
-            background: var(--bright-purple);
-            color: var(--white);
+            background: var(--accent-pink);
+            color: #fff;
             border: none;
             border-radius: 12px;
             font-weight: 700;
-            font-size: 1.1rem;
+            font-size: 1rem;
             cursor: pointer;
             transition: all 0.2s ease;
-            font-family: 'Montserrat', sans-serif;
+            font-family: 'Inter', sans-serif;
         }
 
         .submit-btn:hover {
-            background: var(--accent-pink);
+            background: #ff4d8d;
             transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(168, 85, 247, 0.3);
+            box-shadow: 0 8px 20px rgba(255, 42, 117, 0.3);
         }
 
         .footer {
             margin-top: auto;
             padding: 30px;
-            font-size: 0.9rem;
-            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            opacity: 0.6;
             position: relative;
             z-index: 1;
         }
 
-        [data-theme="light"] .footer {
-            color: rgba(31, 41, 55, 0.4);
+        /* АДАПТИВ */
+        @media (max-width: 600px) {
+            .banner { height: 250px; }
+            header { margin-top: -60px; }
+            .avatar { width: 140px; height: 140px; }
+            h1 { font-size: 2.2rem; }
+            .socials { grid-template-columns: 1fr; }
         }
 
         @media (max-width: 480px) {
             .menu-btn { top: 15px; left: 15px; width: 40px; height: 40px; }
-            .sidebar { width: 240px; }
+            .sidebar { width: 250px; }
         }
     </style>
 </head>
@@ -561,36 +503,33 @@
     <!-- Кнопка бургер-меню -->
     <div class="menu-btn" onclick="toggleMenu()">
         <svg viewBox="0 0 100 80" width="30" height="30">
-            <rect width="100" height="12" rx="6"></rect>
-            <rect y="30" width="100" height="12" rx="6"></rect>
-            <rect y="60" width="100" height="12" rx="6"></rect>
+            <rect width="100" height="12" rx="6" fill="currentColor"></rect>
+            <rect y="30" width="100" height="12" rx="6" fill="currentColor"></rect>
+            <rect y="60" width="100" height="12" rx="6" fill="currentColor"></rect>
         </svg>
     </div>
 
     <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
 
     <div class="sidebar" id="sidebar">
-        <div class="sidebar-logo-container">
-            <img src="https://ndbx.ru/_next/image?url=https%3A%2F%2Fstatic-cdn.jtvnw.net%2Fjtv_user_pictures%2Fc9a60268-55b8-4a5b-bad7-f51662d644b5-profile_image-300x300.png&w=1920&q=75" alt="Логотип Chilovvy">
+        <div class="sidebar-logo">
+            <img src="avatar.png" alt="vsepo">
         </div>
         
-        <h2>Chilovvy<span>.</span></h2>
+        <h2>vsepo<span>.</span></h2>
         
         <a href="#top" onclick="toggleMenu()">🏠 <span id="menu_home">Главная</span></a>
         <a href="#schedule-section" onclick="toggleMenu()">📅 <span id="menu_schedule">График стримов</span></a>
         <a href="#support-section" onclick="toggleMenu()">💬 <span id="menu_support">Поддержка</span></a>
         
-        <hr style="border-color: var(--medium-purple); margin: 15px 0; opacity: 0.5;">
+        <hr style="border-color: var(--border-color); margin: 15px 0; opacity: 0.5;">
         
-        <a href="https://www.youtube.com/@Chilovvy" target="_blank" onclick="toggleMenu()">📺 YouTube</a>
-        <a href="https://www.twitch.tv/chilovvy" target="_blank" onclick="toggleMenu()">🎮 Twitch</a>
-        
-        <!-- ОБНОВЛЕННАЯ ССЫЛКА НА TELEGRAM В МЕНЮ -->
-        <a href="https://t.me/chillovy" target="_blank" onclick="toggleMenu()">📱 Telegram</a>
-        
-        <a href="https://www.tiktok.com/@chilovvy_stream" target="_blank" onclick="toggleMenu()">🎵 TikTok</a>
+        <!-- ОБНОВЛЕННЫЕ ССЫЛКИ В МЕНЮ -->
+        <a href="https://www.youtube.com/@vsepo" target="_blank" onclick="toggleMenu()">📺 YouTube</a>
+        <a href="https://www.twitch.tv/vsepo" target="_blank" onclick="toggleMenu()">🎮 Twitch</a>
+        <a href="https://t.me/gangstarglazunovvv" target="_blank" onclick="toggleMenu()">📱 Telegram</a>
+        <a href="https://www.tiktok.com/@vsepo_stream" target="_blank" onclick="toggleMenu()">🎵 TikTok</a>
 
-        <!-- НАСТРОЙКИ -->
         <div class="sidebar-settings">
             <div class="setting-row" onclick="toggleLang()">
                 <span class="setting-label" id="menu_lang_label">🌐 Язык</span>
@@ -608,26 +547,41 @@
             </div>
         </div>
 
-        <a href="https://www.donationalerts.com/r/chilovvy" target="_blank" class="donate-btn" onclick="toggleMenu()"><span id="menu_donate">💝 Поддержать донатом</span></a>
+        <a href="https://www.donationalerts.com/r/vsepo" target="_blank" class="donate-btn" onclick="toggleMenu()"><span id="menu_donate">💝 Поддержать донатом</span></a>
     </div>
 
+    <!-- БАННЕР -->
+    <div class="banner"></div>
 
     <header id="top">
-        <div class="logo-container">
-            <img src="https://ndbx.ru/_next/image?url=https%3A%2F%2Fstatic-cdn.jtvnw.net%2Fjtv_user_pictures%2Fc9a60268-55b8-4a5b-bad7-f51662d644b5-profile_image-300x300.png&w=1920&q=75" alt="Логотип Chilovvy">
-        </div>
+        <!-- Кликабельная аватарка -->
+        <a href="https://www.twitch.tv/vsepo" target="_blank" class="avatar-link" title="Перейти на Twitch">
+            <div class="avatar-wrapper">
+                <img src="avatar.png" alt="vsepo" class="avatar">
+            </div>
+        </a>
         
-        <h1>Chilovvy<span>.</span></h1>
+        <h1>vsepo<span>.</span></h1>
         <div class="subtitle" id="subtitle">Стример • Геймер • Твой друг</div>
         
         <div class="socials">
-            <a href="https://www.youtube.com/@Chilovvy" class="social-btn" target="_blank">📺 YouTube</a>
-            <a href="https://www.twitch.tv/chilovvy" class="social-btn" target="_blank">🎮 Twitch</a>
-            
-            <!-- ОБНОВЛЕННАЯ ССЫЛКА НА TELEGRAM НА ГЛАВНОЙ -->
-            <a href="https://t.me/chillovy" class="social-btn" target="_blank">📱 Telegram</a>
-            
-            <a href="https://www.tiktok.com/@chilovvy_stream" class="social-btn" target="_blank">🎵 TikTok</a>
+            <!-- ОБНОВЛЕННЫЕ ССЫЛКИ НА ГЛАВНОЙ -->
+            <a href="https://www.youtube.com/@vsepo" class="social-btn" target="_blank">
+                <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                YouTube
+            </a>
+            <a href="https://www.twitch.tv/vsepo" class="social-btn" target="_blank">
+                <svg viewBox="0 0 24 24"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>
+                Twitch
+            </a>
+            <a href="https://t.me/gangstarglazunovvv" class="social-btn" target="_blank">
+                <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                Telegram
+            </a>
+            <a href="https://www.tiktok.com/@vsepo_stream" class="social-btn" target="_blank">
+                <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+                TikTok
+            </a>
         </div>
     </header>
 
@@ -652,7 +606,7 @@
     </section>
 
     <div class="footer">
-        <span id="footer_text">Chilovvy © 2026</span>
+        <span id="footer_text">vsepo © 2026</span>
     </div>
 
     <!-- ========================================= -->
@@ -674,16 +628,6 @@
                 body.style.overflow = 'auto';
             }
         }
-
-        // ========================================= //
-        // ИНТЕРАКТИВНОЕ СВЕЧЕНИЕ ЗА МЫШКОЙ           //
-        // ========================================= //
-        document.addEventListener('mousemove', (e) => {
-            const x = e.clientX;
-            const y = e.clientY;
-            document.body.style.setProperty('--mouse-x', x + 'px');
-            document.body.style.setProperty('--mouse-y', y + 'px');
-        });
 
         // ========================================= //
         // ПЕРЕКЛЮЧАТЕЛЬ ТЕМЫ (ТЕМНАЯ/СВЕТЛАЯ)        //
@@ -709,7 +653,6 @@
             }
         }
 
-        // Загрузка сохраненной темы
         const savedTheme = localStorage.getItem('theme');
         if (savedTheme === 'light') {
             document.documentElement.setAttribute('data-theme', 'light');
@@ -721,7 +664,7 @@
         // ========================================= //
         const translations = {
             ru: {
-                title: 'Chilovvy | Стример',
+                title: 'vsepo | Стример',
                 subtitle: 'Стример • Геймер • Твой друг',
                 schedule_title: '📅 График стримов',
                 schedule_msg1: 'Ежедневно',
@@ -736,12 +679,12 @@
                 menu_schedule: 'График стримов',
                 menu_support: 'Поддержка',
                 menu_donate: '💝 Поддержать донатом',
-                footer: 'Chilovvy © 2026',
+                footer: 'vsepo © 2026',
                 menu_lang: '🌐 Язык',
                 menu_theme: '🎨 Тема'
             },
             en: {
-                title: 'Chilovvy | Streamer',
+                title: 'vsepo | Streamer',
                 subtitle: 'Streamer • Gamer • Your friend',
                 schedule_title: '📅 Stream Schedule',
                 schedule_msg1: 'Every day',
@@ -756,7 +699,7 @@
                 menu_schedule: 'Stream Schedule',
                 menu_support: 'Support',
                 menu_donate: '💝 Support with donation',
-                footer: 'Chilovvy © 2026',
+                footer: 'vsepo © 2026',
                 menu_lang: '🌐 Language',
                 menu_theme: '🎨 Theme'
             }
@@ -804,7 +747,6 @@
             }
         }
 
-        // Загрузка сохраненного языка
         const savedLang = localStorage.getItem('lang');
         if (savedLang === 'en') {
             applyLanguage('en');
@@ -813,5 +755,4 @@
     </script>
 
 </body>
-</html>
 </html>
